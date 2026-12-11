@@ -154,8 +154,6 @@ export default function EvoluirLanding() {
     }
 
     setSubmitting(true);
-    // Trigger loading overlay immediately so the user experiences instant feedback
-    startHomeTransition();
 
     try {
       // Auto-generate secure token password for frictionless waitlist reserve
@@ -166,6 +164,26 @@ export default function EvoluirLanding() {
         password: autoWaitlistSecret,
         phone: cleanPhone,
       });
+
+      const googleSheetUrl = import.meta.env.VITE_GOOGLE_SHEET_URL;
+      if (googleSheetUrl) {
+        const postData = new URLSearchParams();
+        postData.append('name', name.trim());
+        postData.append('email', email.trim());
+        postData.append('phone', cleanPhone);
+
+        fetch(googleSheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: postData.toString(),
+        }).catch((err) => {
+          console.warn('Background sheet sync note:', err);
+        });
+      }
+
       setJoinedSuccess(true);
     } catch (err) {
       // If user is already registered or offline, still succeed into the experience
@@ -360,7 +378,7 @@ export default function EvoluirLanding() {
               </h1>
 
               {joinedSuccess || user ? (
-                <div className="evoluir-success-box">
+                <div className="evoluir-success-box animate-fade-slide">
                   <div className="evoluir-success-icon">✓</div>
                   <h3>You're on the Founder Waitlist</h3>
                   <p>
@@ -371,8 +389,8 @@ export default function EvoluirLanding() {
                     <span className="evoluir-benefit-sep">·</span>
                     <span className="evoluir-benefit-line">Bespoke Monogram Engraving</span>
                   </div>
-                  <MagneticButton href={getAppUrl('products')} className="btn-primary" style={{ marginTop: '24px' }}>
-                    Explore Hardware
+                  <MagneticButton onClick={() => setStep(0)} className="btn-primary" style={{ marginTop: '24px' }}>
+                    Back to Overview
                   </MagneticButton>
                 </div>
               ) : (
