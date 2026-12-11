@@ -389,9 +389,15 @@ export default function EvoluirLanding() {
                     <span className="evoluir-benefit-sep">·</span>
                     <span className="evoluir-benefit-line">Bespoke Monogram Engraving</span>
                   </div>
-                  <MagneticButton onClick={() => setStep(0)} className="btn-primary" style={{ marginTop: '24px' }}>
-                    Back to Overview
-                  </MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => setStep(0)}
+                    className="evoluir-flow-submit-btn"
+                    style={{ marginTop: '24px' }}
+                  >
+                    <span>Back to Overview</span>
+                    <span className="evoluir-btn-arrow">→</span>
+                  </button>
                 </div>
               ) : (
                 <div className="evoluir-flow-form-card">
