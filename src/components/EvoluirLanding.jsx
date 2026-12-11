@@ -386,8 +386,6 @@ export default function EvoluirLanding() {
                   </p>
                   <div className="evoluir-hero-benefits" style={{ justifyContent: 'center', marginTop: '16px' }}>
                     <span className="evoluir-benefit-line">Guaranteed Batch 01 Allocation</span>
-                    <span className="evoluir-benefit-sep">·</span>
-                    <span className="evoluir-benefit-line">Bespoke Monogram Engraving</span>
                   </div>
                   <button
                     type="button"
