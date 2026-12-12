@@ -1,0 +1,38 @@
+name: Build and Deploy to deploy branch
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          VITE_GOOGLE_SHEET_URL: https://script.google.com/macros/s/AKfycbzpm9IoH2NSusSe6CWgzM_1Lj_4psw6StqK-ogHQOfEybUkIYK1GVgB39cKSWTzVyFe/exec
+        run: npm run build
+
+      - name: Push dist to deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: deploy
+          force_orphan: true
