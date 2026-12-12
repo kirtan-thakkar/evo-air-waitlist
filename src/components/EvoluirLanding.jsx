@@ -249,13 +249,13 @@ export default function EvoluirLanding() {
         aria-label={isMuted ? 'Turn on background music' : 'Turn off background music'}
         style={{
           position: 'fixed',
-          top: '20px',
-          right: '20px',
+          top: 'max(12px, env(safe-area-inset-top))',
+          right: 'max(12px, env(safe-area-inset-right))',
           zIndex: 9999,
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '8px',
-          padding: '8px 14px',
+          gap: '6px',
+          padding: '6px 12px',
           borderRadius: '999px',
           border: '1px solid rgba(255, 255, 255, 0.16)',
           background: 'rgba(15, 15, 15, 0.65)',
@@ -263,10 +263,13 @@ export default function EvoluirLanding() {
           WebkitBackdropFilter: 'blur(12px)',
           color: '#ffffff',
           fontFamily: 'Satoshi, sans-serif',
-          fontSize: '12px',
+          fontSize: '11px',
+          lineHeight: 1,
           letterSpacing: '0.06em',
           textTransform: 'uppercase',
           cursor: 'pointer',
+          touchAction: 'manipulation',
+          WebkitTapHighlightColor: 'transparent',
         }}
       >
         <span>{isMuted ? 'Sound Off' : 'Sound On'}</span>
