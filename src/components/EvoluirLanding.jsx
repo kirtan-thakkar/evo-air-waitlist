@@ -242,7 +242,7 @@ export default function EvoluirLanding() {
 
   return (
     <div className="evoluir-flow-page">
-      <audio ref={audioRef} src="/audio/derek-carr-destiny.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/audio/bg-music.mp3" loop preload="auto" />
       <button
         type="button"
         onClick={toggleAudio}
