@@ -25,7 +25,7 @@ export default function EvoluirLanding() {
   const [joinedSuccess, setJoinedSuccess] = useState(false);
   const [redirectingHome, setRedirectingHome] = useState(false);
   const [redirectPercent, setRedirectPercent] = useState(0);
-  const [isAudioPlaying, setIsAudioPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef(null);
   const userMutedRef = useRef(false);
 
@@ -200,15 +200,11 @@ export default function EvoluirLanding() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.45;
+    audio.volume = 0.85;
 
     const tryPlay = () => {
       if (userMutedRef.current) return;
-      audio.play().then(() => {
-        setIsAudioPlaying(true);
-      }).catch(() => {
-        setIsAudioPlaying(false);
-      });
+      audio.play().catch(() => {});
     };
 
     tryPlay();
@@ -233,13 +229,14 @@ export default function EvoluirLanding() {
   const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) {
+    if (isMuted) {
       userMutedRef.current = false;
-      audio.play().then(() => setIsAudioPlaying(true)).catch(() => {});
+      setIsMuted(false);
+      audio.play().catch(() => {});
     } else {
       userMutedRef.current = true;
+      setIsMuted(true);
       audio.pause();
-      setIsAudioPlaying(false);
     }
   };
 
@@ -249,7 +246,7 @@ export default function EvoluirLanding() {
       <button
         type="button"
         onClick={toggleAudio}
-        aria-label={isAudioPlaying ? 'Turn off background music' : 'Turn on background music'}
+        aria-label={isMuted ? 'Turn on background music' : 'Turn off background music'}
         style={{
           position: 'fixed',
           top: '20px',
@@ -272,7 +269,7 @@ export default function EvoluirLanding() {
           cursor: 'pointer',
         }}
       >
-        <span>{isAudioPlaying ? 'Sound On' : 'Sound Off'}</span>
+        <span>{isMuted ? 'Sound Off' : 'Sound On'}</span>
       </button>
       {/* Loading Overlay to Evoluir Homepage */}
       {redirectingHome && (
