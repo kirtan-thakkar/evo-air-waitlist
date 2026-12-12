@@ -25,6 +25,9 @@ export default function EvoluirLanding() {
   const [joinedSuccess, setJoinedSuccess] = useState(false);
   const [redirectingHome, setRedirectingHome] = useState(false);
   const [redirectPercent, setRedirectPercent] = useState(0);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(true);
+  const audioRef = useRef(null);
+  const userMutedRef = useRef(false);
 
   // Fluid dynamic width for bottom navigation pill
   const innerRef = useRef(null);
@@ -193,8 +196,84 @@ export default function EvoluirLanding() {
     }
   };
 
+  // Background music autoplay + first-interaction fallback
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.45;
+
+    const tryPlay = () => {
+      if (userMutedRef.current) return;
+      audio.play().then(() => {
+        setIsAudioPlaying(true);
+      }).catch(() => {
+        setIsAudioPlaying(false);
+      });
+    };
+
+    tryPlay();
+
+    const handleFirstInteraction = () => {
+      if (!userMutedRef.current && audio.paused) {
+        tryPlay();
+      }
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+  }, []);
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      userMutedRef.current = false;
+      audio.play().then(() => setIsAudioPlaying(true)).catch(() => {});
+    } else {
+      userMutedRef.current = true;
+      audio.pause();
+      setIsAudioPlaying(false);
+    }
+  };
+
   return (
     <div className="evoluir-flow-page">
+      <audio ref={audioRef} src="/audio/derek-carr-destiny.mp3" loop preload="auto" />
+      <button
+        type="button"
+        onClick={toggleAudio}
+        aria-label={isAudioPlaying ? 'Turn off background music' : 'Turn on background music'}
+        style={{
+          position: 'fixed',
+          top: '20px',
+          right: '20px',
+          zIndex: 9999,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          padding: '8px 14px',
+          borderRadius: '999px',
+          border: '1px solid rgba(255, 255, 255, 0.16)',
+          background: 'rgba(15, 15, 15, 0.65)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          color: '#ffffff',
+          fontFamily: 'Satoshi, sans-serif',
+          fontSize: '12px',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          cursor: 'pointer',
+        }}
+      >
+        <span>{isAudioPlaying ? 'Sound On' : 'Sound Off'}</span>
+      </button>
       {/* Loading Overlay to Evoluir Homepage */}
       {redirectingHome && (
         <div id="loading-overlay" style={{ opacity: 1, zIndex: 99999 }}>
