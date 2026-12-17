@@ -1,12 +1,4 @@
-/**
- * ============================================================================
- * EVOLUIR (EVO-AIR) - GOOGLE APPS SCRIPT WEB APP
- * ============================================================================
- *
- * Paste into Google Apps Script (Code.gs) attached to your Google Sheet,
- * then Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone).
- * ============================================================================
- */
+
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
