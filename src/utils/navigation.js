@@ -1,4 +1,5 @@
 export function getAppUrl(path = '/') {
+  //returns the path mate 
   return path;
 }
 
